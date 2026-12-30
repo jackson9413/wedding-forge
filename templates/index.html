@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wedding-forge - wedding planning workbench</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">WF</span>
+    <div class="brand-text">
+      <h1>wedding-forge</h1>
+      <p class="tag">A local-first wedding planning workbench. Paste your plan, get the numbers nobody tells you about.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <label class="field">
+      <span>Review profile</span>
+      <select id="profile">
+        {% for p in profiles %}<option value="{{ p }}"{% if p == "general" %} selected{% endif %}>{{ p.replace('_', ' ') }}</option>{% endfor %}
+      </select>
+    </label>
+    <button id="review-btn" class="primary">Review plan</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel panel-input">
+    <div class="panel-head">
+      <h2>The brief</h2>
+      <div class="inline-actions">
+        <select id="sample-select" aria-label="Built-in sample"></select>
+        <button id="load-sample" class="ghost">Load sample</button>
+        <button id="clear-btn" class="ghost">Clear</button>
+      </div>
+    </div>
+    <textarea id="brief" spellcheck="false" placeholder="Paste your wedding plan here."></textarea>
+
+    <details class="help">
+      <summary>What goes in the brief</summary>
+      <div class="help-body">
+        <p>Nothing is required. Lines are <code>key: value</code> pairs; tables are pipe separated.
+           Put guests under a <code>[Guests]</code> header and vendors under <code>[Vendors]</code>.</p>
+        <pre>[Event]
+date: 2027-05-14
+venue: Riverside Barn
+city: St Louis
+capacity: 120
+ceremony time: 4:00 PM
+reception start: 6:00 PM
+reception end: 11:00 PM
+seats per table: 10
+budget total: 28000
+
+[Budget]
+venue: 9000
+catering: 7200
+florals: 1800
+contingency: 1500
+
+[Catering]
+per_person: 85
+service_charge: 0.20
+gratuity: 0.18
+tax: 0.0875
+
+[Guests]
+Name | Side | Group | Type | RSVP | Meal | Notes
+Rosa Alvarez | groom | Alvarez | adult | attending |  | wheelchair
+Sofia Alvarez | both | Alvarez | child | attending |  | 
+
+[Vendors]
+Name | Category | Status | Deposit | Notes
+Riverside Barn | venue | contracted | 4500 | balance due 2027-03-01
+
+[Seating]
+table_size: 10
+must_sit: Rosa Alvarez, Carmen Alvarez
+keep_apart: Hannah Vogel, Peter Vogel</pre>
+        <p>Guest columns accept many aliases: side or party, group or family, type or kind,
+           rsvp or status, meal or diet, notes. A <code>plus one</code> in the notes adds one seat.</p>
+      </div>
+    </details>
+
+    <div class="export-row" id="export-row" hidden>
+      <span class="export-label">Export:</span>
+      <button class="ghost" data-export="md">Markdown</button>
+      <button class="ghost" data-export="csv">Findings CSV</button>
+      <button class="ghost" data-export="budget-csv">Budget CSV</button>
+      <button class="ghost" data-export="timeline-csv">Timeline CSV</button>
+      <button class="ghost" data-export="seating-csv">Seating CSV</button>
+      <button class="ghost" data-export="plan-csv">Fix plan CSV</button>
+      <button class="ghost" data-export="ics">Calendar</button>
+      <button class="ghost" data-export="json">JSON</button>
+    </div>
+
+    <div class="save-row">
+      <button id="save-btn" class="ghost">Save this review</button>
+      <label class="field small">
+        <span>Rating</span>
+        <select id="rating">
+          <option value="">-</option>
+          <option value="5">5</option><option value="4">4</option><option value="3">3</option>
+          <option value="2">2</option><option value="1">1</option>
+        </select>
+      </label>
+      <input id="save-notes" class="text-input" placeholder="Notes (optional)">
+      <span id="save-status" class="muted"></span>
+    </div>
+    <div id="runs" class="runs"></div>
+  </section>
+
+  <section class="panel panel-report" id="report-panel">
+    <div id="report"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Everything runs on your machine. No API keys, no network calls, no LLM.</span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

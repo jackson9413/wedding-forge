@@ -1,0 +1,49 @@
+[Event]
+date: 2027-05-14
+venue: Riverside Barn
+city: St Louis
+capacity: 120
+ceremony time: 4:00 PM
+reception start: 6:00 PM
+reception end: 11:00 PM
+seats per table: 10
+budget total: 28000
+lat: 38.62
+lon: -90.20
+
+[Budget]
+venue: 9000
+catering: 7200
+florals: 1800
+music: 1600
+contingency: 2000
+
+[Catering]
+per_person: 85
+service_charge: 0.20
+gratuity: 0.18
+tax: 0.0875
+
+[Guests]
+Name | Side | Group | Type | RSVP | Meal | Notes
+Rosa Alvarez | groom | Alvarez | adult | attending |  | wheelchair
+Miguel Alvarez | groom | Alvarez | adult | attending |  | 
+Carmen Alvarez | groom | Alvarez | adult | attending |  | 
+Sofia Alvarez | both | Alvarez | child | attending |  | 
+Linh Nguyen | bride | Nguyen | adult | attending |  | 
+Bao Nguyen | groom | Nguyen | adult | attending |  | 
+Mei Chen | both | Chen | child | attending |  | 
+Omar Haddad | groom | college | adult | undecided |  | plus one
+Hannah Vogel | both | Vogel | adult | declined |  | 
+
+[Vendors]
+Name | Category | Status | Deposit | Notes
+Riverside Barn | venue | contracted | 4500 | balance due 2027-03-01
+Blue Vines Catering | catering | inquiry | 0 | 
+Golden Hour Photo | photo | inquiry | 0 | 
+
+[Seating]
+table_size: 10
+keep_families_together: yes
+must_sit: Carmen Alvarez, Rosa Alvarez
+keep_apart: Hannah Vogel, Rosa Alvarez
